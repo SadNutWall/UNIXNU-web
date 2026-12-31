@@ -15,6 +15,7 @@
         .forEach((el) => el.setAttribute(attr, el.getAttribute(source)));
     }
     language.lang = "zh-CN";
+    document.querySelectorAll(".exam-link").forEach((link) => (link.search = "?lang=en"));
   }
   function updateLanguageLink() {
     const url = new URL(location.href);
@@ -197,6 +198,10 @@
           "Search runs in your browser. The page does not send search terms to a server. The lang parameter in the URL sets the language.",
         ),
         t(
+          "模拟考试的考生信息、答案和最近 15 次成绩仅保存在当前浏览器中。清除本站数据会删除这些记录。",
+          "The mock exam stores your optional profile, answers and last 15 results only in this browser. Clearing site data removes these records.",
+        ),
+        t(
           "外部链接将打开其他网站。使用外部服务时，请查阅相应网站的隐私政策。",
           "External links open other websites. Please see their privacy policies before using those services.",
         ),
@@ -221,6 +226,17 @@
     entry.key = normalize([title, meta, summary, labels[group], extra, ...body].join(" "));
     entries.push(entry);
   }
+  const exam = {
+    group: "admissions",
+    title: t("2027 年本科入学模拟考试", "2027 Undergraduate Mock Entrance Exam (Chinese)"),
+    meta: labels.admissions,
+    summary: t(
+      "在线答题 · 12 题 · 120 分钟 · 满分 100 分。交卷后查看自动评分与逐题解析，开放题为估分。",
+      "12 questions · 120 minutes · 100 points. Get scores and explanations on submission. Open responses receive estimated scores.",
+    ),
+    href: document.querySelector(".exam-link").getAttribute("href"),
+  };
+  addEntry(exam, "入学考试 模拟试卷 在线考试 试题 entrance exam practice test");
   document.querySelectorAll("[data-news],#colleges article,#research article").forEach((card) => {
     const group = card.closest("section").id;
     const id = card.dataset.news || card.id;
@@ -285,11 +301,14 @@
   }
   function showPage(id, onBack) {
     const page = pages[id];
-    showPanel(
-      page,
-      page.body.map((text) => element("p", text)),
-      onBack,
-    );
+    const nodes = page.body.map((text) => element("p", text));
+    if (id === "t1") {
+      const link = element("a", exam.title + " →");
+      link.href = exam.href;
+      link.className = "result";
+      nodes.push(link);
+    }
+    showPanel(page, nodes, onBack);
   }
   function showList(title, items) {
     const links = items.map((item, index) => {
@@ -331,8 +350,9 @@
     event.preventDefault();
     const { news, page, list } = trigger.dataset;
     if (list) {
-      const items = entries.filter((item) =>
-        list === "admissions" ? ["n6", "t1", "t2", "t4", "e3"].includes(item.id) : item.group === list,
+      const items = entries.filter(
+        (item) =>
+          item.group === list || (list === "admissions" && ["n6", "t1", "t2", "t4", "e3"].includes(item.id)),
       );
       showList(labels[list], items);
     } else showPage(news || page);

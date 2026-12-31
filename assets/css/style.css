@@ -1548,6 +1548,17 @@ html:has(.modal-mask[open]) {
     grid-template-columns: 1fr 1fr;
   }
 }
+@media (max-width: 900px) {
+  .topbar .top-left {
+    display: none;
+  }
+  .topbar .container {
+    justify-content: flex-end;
+  }
+  .topbar .top-right {
+    gap: 14px;
+  }
+}
 @media (max-width: 768px) {
   .topic-grid,
   .research-grid {
@@ -1576,13 +1587,7 @@ html:has(.modal-mask[open]) {
   .brand-text .en {
     font-size: 9.5px;
   }
-  .topbar .top-left {
-    display: none;
-  }
-  .topbar .container {
-    justify-content: flex-end;
-  }
-  .topbar .top-right a:not(:first-child),
+  .topbar .top-right a:not(#language, .exam-link),
   .topbar .top-right .divider {
     display: none;
   }
