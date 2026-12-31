@@ -2,9 +2,19 @@
   "use strict";
 
   const byId = (id) => document.getElementById(id);
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const en = new URLSearchParams(location.search).get("lang") === "en";
   const t = (zh, english) => (en ? english : zh);
   const language = byId("language");
+  // 翻译前收集两种语言的关键词，搜索结果仍显示当前语言。
+  const cardKeywords = new Map();
+  const cards = document.querySelectorAll("[data-news],#colleges article,#research article");
+  for (const card of cards) {
+    cardKeywords.set(
+      card,
+      [card.textContent, ...Array.from(card.querySelectorAll("[data-en]"), (el) => el.dataset.en)].join(" "),
+    );
+  }
   if (en) {
     document.documentElement.lang = "en";
     document.querySelectorAll("[data-en]").forEach((el) => (el.textContent = el.dataset.en));
@@ -29,8 +39,13 @@
   /* ---------- 轮播 ---------- */
   const slides = Array.from(document.querySelectorAll(".slide"));
   const dotsWrap = document.getElementById("dots");
+  const hero = byId("top");
+  const autoplay = byId("autoplay");
+  let paused = reducedMotion.matches,
+    inView = false,
+    hovering = false;
   let current = 0,
-    timer = null;
+    timer;
   slides.forEach((_, i) => {
     const b = document.createElement("button");
     b.setAttribute("aria-label", en ? "Go to slide " + (i + 1) : "切换到第 " + (i + 1) + " 张");
@@ -43,6 +58,7 @@
     slides.forEach((s, idx) => {
       s.classList.toggle("active", idx === current);
       s.inert = idx !== current;
+      s.setAttribute("aria-hidden", String(idx !== current));
     });
     dots.forEach((d, idx) => {
       d.classList.toggle("active", idx === current);
@@ -56,36 +72,90 @@
   function prev() {
     go(current - 1);
   }
-  function start() {
-    stop();
-    timer = setInterval(next, 5500);
-  }
-  function stop() {
-    clearInterval(timer);
-  }
+  // 操作按钮、阅读弹窗或切换标签页时不自动换页。
   function restart() {
-    stop();
-    if (!hero.matches(":hover")) start();
+    clearTimeout(timer);
+    if (
+      !paused &&
+      !hovering &&
+      inView &&
+      !document.hidden &&
+      (!hero.contains(document.activeElement) || document.activeElement === autoplay) &&
+      !byId("modalMask").open
+    ) {
+      timer = setTimeout(next, 5500);
+    }
   }
-  document.getElementById("nextSlide").addEventListener("click", next);
-  document.getElementById("prevSlide").addEventListener("click", prev);
-  const hero = document.querySelector(".hero");
-  hero.addEventListener("mouseenter", stop);
-  hero.addEventListener("mouseleave", start);
-  go(0);
-
-  /* ---------- 顶部阴影 + 回到顶部 ---------- */
-  const header = document.getElementById("header");
-  const toTop = document.getElementById("toTop");
-  window.addEventListener(
-    "scroll",
-    () => {
-      header.classList.toggle("scrolled", window.scrollY > 10);
-      toTop.classList.toggle("show", window.scrollY > 500);
+  function setPaused(value) {
+    paused = value;
+    autoplay.classList.toggle("paused", paused);
+    autoplay.title = paused ? t("播放轮播", "Play slideshow") : t("暂停轮播", "Pause slideshow");
+    autoplay.setAttribute("aria-label", autoplay.title);
+    restart();
+  }
+  autoplay.addEventListener("click", () => {
+    setPaused(!paused);
+    if (!paused) {
+      hovering = false;
+      restart();
+    }
+  });
+  reducedMotion.addEventListener("change", () => setPaused(reducedMotion.matches));
+  byId("nextSlide").addEventListener("click", next);
+  byId("prevSlide").addEventListener("click", prev);
+  hero.addEventListener("pointerenter", (event) => {
+    hovering = event.pointerType === "mouse";
+    restart();
+  });
+  hero.addEventListener("pointerleave", () => {
+    hovering = false;
+    restart();
+  });
+  hero.addEventListener("focusin", restart);
+  hero.addEventListener("focusout", () => queueMicrotask(restart));
+  hero.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      const focusDot = dotsWrap.contains(event.target) || event.target.closest(".slide");
+      event.key === "ArrowRight" ? next() : prev();
+      if (focusDot) dots[current].focus();
+    }
+  });
+  let gesture;
+  hero.addEventListener(
+    "touchstart",
+    (event) => {
+      gesture = event.touches.length === 1 ? event.touches[0] : null;
     },
     { passive: true },
   );
-  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  hero.addEventListener(
+    "touchend",
+    (event) => {
+      if (!gesture) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - gesture.clientX;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(end.clientY - gesture.clientY)) {
+        dx < 0 ? next() : prev();
+      }
+      gesture = null;
+    },
+    { passive: true },
+  );
+  document.addEventListener("visibilitychange", restart);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    restart();
+  }).observe(hero);
+  setPaused(paused);
+  go(0);
+
+  const header = byId("header");
+  const toTop = byId("toTop");
+  toTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0 });
+    language.focus({ preventScroll: true });
+  });
 
   /* ---------- 数字滚动 ---------- */
   const counters = document.querySelectorAll("[data-count]");
@@ -95,6 +165,10 @@
         if (!en.isIntersecting) return;
         const el = en.target;
         const target = +el.dataset.count;
+        if (reducedMotion.matches) {
+          io.unobserve(el);
+          return;
+        }
         const dur = 1400,
           start = performance.now();
         function tick(now) {
@@ -124,7 +198,7 @@
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? t("关闭菜单", "Close menu") : t("打开菜单", "Open menu"));
     parents.forEach((link) => {
-      link.parentElement.classList.remove("open");
+      link.parentElement.classList.remove("open", "dismissed");
       if (mobile.matches) link.setAttribute("aria-expanded", "false");
       else link.removeAttribute("aria-expanded");
     });
@@ -137,7 +211,15 @@
   }
   layoutMenu();
   mobile.addEventListener("change", layoutMenu);
-  burger.addEventListener("click", () => setMenu(!nav.classList.contains("mobile-open")));
+  burger.addEventListener("click", () => {
+    const opening = !nav.classList.contains("mobile-open");
+    setMenu(opening);
+    if (opening) nav.querySelector("a").focus({ preventScroll: true });
+  });
+  header.addEventListener("focusout", (event) => {
+    if (nav.classList.contains("mobile-open") && event.relatedTarget && !header.contains(event.relatedTarget))
+      setMenu(false);
+  });
   nav.addEventListener("click", (event) => {
     const link = event.target.closest("a");
     if (!mobile.matches || !link) return;
@@ -158,6 +240,13 @@
       setMenu(false);
       burger.focus();
     }
+    if (event.key === "Escape" && !mobile.matches) {
+      const parent = event.target.closest(".dropdown")?.parentElement;
+      if (parent) parent.firstElementChild.focus();
+      nav
+        .querySelectorAll(":scope > li:focus-within, :scope > li:hover")
+        .forEach((item) => item.classList.add("dismissed"));
+    }
     const item = event.target.closest('[role="button"][data-news]');
     if (item && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
@@ -165,6 +254,20 @@
     }
   });
 
+  for (const link of parents) {
+    const item = link.parentElement;
+    item.addEventListener("pointerenter", () => item.classList.remove("dismissed"));
+    item.addEventListener("focusout", (event) => {
+      if (!item.contains(event.relatedTarget)) item.classList.remove("dismissed");
+    });
+    link.addEventListener("keydown", (event) => {
+      if (!mobile.matches && event.key === "ArrowDown") {
+        event.preventDefault();
+        item.classList.remove("dismissed");
+        item.querySelector(".dropdown a").focus();
+      }
+    });
+  }
   /* 目录和搜索共用一份索引，从当前语言的卡片和详情中读取内容。 */
   const articles = en ? enArticles : zhArticles;
   const labels = {
@@ -236,18 +339,30 @@
     ),
     href: document.querySelector(".exam-link").getAttribute("href"),
   };
-  addEntry(exam, "入学考试 模拟试卷 在线考试 试题 entrance exam practice test");
-  document.querySelectorAll("[data-news],#colleges article,#research article").forEach((card) => {
+  addEntry(
+    exam,
+    "2027 本科 入学模拟考试 入学考试 模拟试卷 在线考试 试题 undergraduate mock entrance exam practice test",
+  );
+  cards.forEach((card) => {
     const group = card.closest("section").id;
     const id = card.dataset.news || card.id;
     const info = articles[id];
+    const alternative = (en ? zhArticles : enArticles)[id];
     const title = info?.title || card.querySelector("h3").textContent;
     const meta = info?.meta || labels[group];
     const summary = card.querySelector("p").textContent;
     const shortcut = document.querySelector('.college-link[href="#' + id + '"]');
     addEntry(
       { id, group, title, meta, summary, href: "#" + (info ? group : id) },
-      [card.textContent, shortcut?.textContent, info?.kicker].join(" "),
+      [
+        cardKeywords.get(card),
+        shortcut?.textContent,
+        info?.kicker,
+        alternative?.title,
+        alternative?.kicker,
+        alternative?.meta,
+        alternative?.body.join(" "),
+      ].join(" "),
     );
   });
   for (const id of ["intro", "privacy", "terms"]) {
@@ -278,6 +393,7 @@
 
   /* 共用原有弹窗样式。打开详情时保留列表和滚动位置。 */
   const dialog = byId("modalMask");
+  dialog.addEventListener("close", restart);
   const panel = dialog.querySelector(".modal");
   const close = byId("modalClose");
   const back = byId("modalBack");
@@ -297,6 +413,7 @@
     body.replaceChildren(...nodes);
     panel.scrollTop = 0;
     if (!dialog.open) dialog.showModal();
+    restart();
     (onBack ? back : close).focus({ preventScroll: true });
   }
   function showPage(id, onBack) {
@@ -380,20 +497,25 @@
       setMenu(false);
       burger.focus({ preventScroll: true });
     }
-    const key = normalize(query);
-    showList(
-      t("搜索结果", "Search results") + " · " + query,
-      entries.filter((item) => item.key.includes(key)),
-    );
+    const terms = query.normalize("NFKC").split(/\s+/).map(normalize).filter(Boolean);
+    const matches = entries.filter((item) => terms.every((term) => item.key.includes(term)));
+    const rank = (item) =>
+      terms.reduce((total, term) => total + Number(normalize(item.title).includes(term)), 0);
+    matches.sort((a, b) => rank(b) - rank(a));
+    showList(t("搜索结果", "Search results") + " · " + query, matches);
   });
 
   /* 只高亮当前区块对应的主导航，避免多个弹窗入口同时高亮。 */
   const sections = document.querySelectorAll("section[id]");
   const links = nav.querySelectorAll(":scope > li > a:not([data-list]):not([data-page])");
+  let active,
+    pending = false;
   function highlight() {
+    pending = false;
+    const threshold = header.offsetHeight + 24;
     let current = "top";
     for (const section of sections) {
-      if (section.getBoundingClientRect().top <= header.offsetHeight + 24) current = section.id;
+      if (section.getBoundingClientRect().top <= threshold) current = section.id;
     }
     if (
       current === "news" ||
@@ -401,8 +523,24 @@
       window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
     )
       current = "about";
-    links.forEach((link) => link.classList.toggle("active", link.hash === "#" + current));
+    header.classList.toggle("scrolled", window.scrollY > 10);
+    toTop.classList.toggle("show", window.scrollY > 500);
+    if (active === current) return;
+    active = current;
+    links.forEach((link) => {
+      const selected = link.hash === "#" + current;
+      link.classList.toggle("active", selected);
+      if (selected) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
   }
-  window.addEventListener("scroll", highlight, { passive: true });
+  function updateNavigation() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(highlight);
+    }
+  }
+  window.addEventListener("scroll", updateNavigation, { passive: true });
+  window.addEventListener("resize", updateNavigation);
   highlight();
 })();

@@ -1322,3 +1322,83 @@ li {
     display: none;
   }
 }
+
+/* 保存失败时，移动端也要能看到提示 */
+#storageStatus {
+  color: #863614;
+  background: #fff5e9;
+  padding: 10px 16px;
+  margin-top: 12px;
+  border-radius: 10px;
+}
+noscript a {
+  text-decoration: underline;
+}
+.review-links {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+.review-question {
+  border: 1px solid #c6d4e0;
+  background: #f4f8fc;
+  border-radius: 9px;
+  min-height: 40px;
+  color: var(--deep);
+  font-size: 14px;
+}
+.review-question:hover {
+  background: #e4edf6;
+}
+.report,
+.hist,
+#name {
+  overflow-wrap: anywhere;
+}
+.hist .btn {
+  flex-shrink: 0;
+}
+#toast {
+  width: max-content;
+  max-width: 90vw;
+  white-space: normal;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 850px) {
+  .field input,
+  .field textarea,
+  .field select {
+    font-size: 16px;
+  }
+  .field,
+  .option {
+    scroll-margin-top: 12px;
+  }
+}
+@media (max-width: 440px) {
+  .review-links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  dialog:has(.review-links) .actions {
+    margin-top: 12px;
+    gap: 8px;
+  }
+  dialog:has(.review-links) .modalbody {
+    margin: 12px 0;
+  }
+  dialog:has(.review-links) .btn {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

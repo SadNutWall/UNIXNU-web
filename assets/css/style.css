@@ -4,13 +4,13 @@
    可直接修改 :root 中的变量换肤
    ============================================================ */
 :root {
-  --red: #5b6b7c;
-  --red-deep: #384755;
-  --red-soft: #edf1f4;
-  --gold: #8aa1b3;
+  --brand: #5b6b7c;
+  --brand-deep: #384755;
+  --brand-soft: #edf1f4;
+  --accent: #8aa1b3;
   --ink: #222;
   --ink-2: #4a4a4a;
-  --ink-3: #8a8a8a;
+  --ink-3: #58697a;
   --line: #e4e8ec;
   --bg: #ffffff;
   --bg-soft: #f4f6f8;
@@ -21,9 +21,6 @@
   --glass-border: rgba(255, 255, 255, 0.72);
   --glass-highlight: rgba(255, 255, 255, 0.92);
   --radius: 18px;
-  --serif:
-    "PingFang SC", "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Microsoft YaHei", "Noto Sans CJK SC",
-    "Source Han Sans SC", Arial, sans-serif;
   --sans:
     "PingFang SC", "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Microsoft YaHei", "Noto Sans CJK SC",
     "Source Han Sans SC", Arial, sans-serif;
@@ -39,9 +36,7 @@ html {
   overflow-x: hidden;
 }
 body {
-  font-family:
-    "PingFang SC", "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Microsoft YaHei", "Noto Sans CJK SC",
-    "Source Han Sans SC", Arial, sans-serif;
+  font-family: var(--sans);
   color: var(--ink);
   background:
     radial-gradient(circle at 8% 4%, rgba(126, 154, 184, 0.22), transparent 30rem),
@@ -92,10 +87,10 @@ button {
   padding-bottom: 14px;
 }
 .section-title {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 30px;
   font-weight: 700;
-  color: var(--red-deep);
+  color: var(--brand-deep);
   letter-spacing: 2px;
   position: relative;
   padding-left: 16px;
@@ -108,7 +103,7 @@ button {
   transform: translateY(-50%);
   width: 5px;
   height: 26px;
-  background: var(--red);
+  background: var(--brand);
   border-radius: 2px;
 }
 .section-sub {
@@ -120,7 +115,7 @@ button {
 }
 .more-link {
   font-size: 14px;
-  color: var(--red);
+  color: var(--brand);
   white-space: nowrap;
   transition: opacity 0.2s;
 }
@@ -131,7 +126,7 @@ button {
 
 /* ---------- 顶部工具条 ---------- */
 .topbar {
-  background: var(--red-deep);
+  background: var(--brand-deep);
   color: #d4dde4;
   font-size: 12.5px;
 }
@@ -207,21 +202,23 @@ button {
   border: 1px solid var(--line);
 }
 .brand-text .cn {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 24px;
   font-weight: 800;
-  color: var(--red-deep);
+  color: var(--brand-deep);
+  display: block;
   letter-spacing: 3px;
   line-height: 1.2;
 }
 .brand-text .en {
+  display: block;
   font-size: 11px;
   color: var(--ink-3);
   letter-spacing: 1.6px;
   margin-top: 2px;
 }
 .header-inner nav {
-  margin-left: auto;
+  margin: 0 auto;
 }
 .nav {
   display: flex;
@@ -235,7 +232,7 @@ article[id] {
   scroll-margin-top: 94px;
 }
 article:target {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 html:lang(en) .brand-text .cn {
@@ -287,13 +284,13 @@ html:lang(en) .res-meta div span {
   right: 14px;
   bottom: 2px;
   height: 2px;
-  background: var(--red);
+  background: var(--brand);
   transform: scaleX(0);
   transition: transform 0.25s;
 }
 .nav > li > a:hover,
 .nav > li > a.active {
-  color: var(--red);
+  color: var(--brand);
 }
 .nav > li > a:hover::after,
 .nav > li > a.active::after {
@@ -309,7 +306,7 @@ html:lang(en) .res-meta div span {
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.78);
-  border-top: 3px solid var(--red);
+  border-top: 3px solid var(--brand);
   box-shadow:
     0 18px 44px rgba(30, 45, 58, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -320,8 +317,8 @@ html:lang(en) .res-meta div span {
   transition: all 0.22s;
   border-radius: 14px;
 }
-.nav > li:hover .dropdown,
-.nav > li:focus-within .dropdown {
+.nav > li:not(.dismissed):hover .dropdown,
+.nav > li:not(.dismissed):focus-within .dropdown {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -333,8 +330,8 @@ html:lang(en) .res-meta div span {
   color: var(--ink-2);
 }
 .nav .dropdown a:hover {
-  background: var(--red-soft);
-  color: var(--red);
+  background: var(--brand-soft);
+  color: var(--brand);
 }
 /* 搜索 */
 .search-box {
@@ -361,13 +358,19 @@ html:lang(en) .res-meta div span {
   font-family: inherit;
   background: transparent;
 }
+.search-box:focus-within {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
 .search-box button {
+  display: grid;
+  place-items: center;
   padding: 8px 14px;
-  color: var(--red);
+  color: var(--brand);
   font-size: 15px;
 }
 .search-box button:hover {
-  background: var(--red-soft);
+  background: var(--brand-soft);
 }
 /* 汉堡 */
 .burger {
@@ -384,7 +387,7 @@ html:lang(en) .res-meta div span {
   display: block;
   height: 2px;
   width: 22px;
-  background: var(--red-deep);
+  background: var(--brand-deep);
   margin: 0 auto;
   transition:
     transform 0.25s,
@@ -441,26 +444,32 @@ html:lang(en) .res-meta div span {
   padding: 0 24px 72px;
   width: 100%;
 }
-.slide-tag {
-  display: inline-flex;
+/* 复用考试页的校园线稿 */
+.slide:first-child .slide-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(../images/campus.svg) no-repeat calc(50% + clamp(130px, 19vw, 340px)) bottom / auto 74%;
+  mask-image: linear-gradient(90deg, transparent 31%, #000 75%);
+  opacity: 0.86;
+}
+.hero-actions {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  letter-spacing: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  padding: 8px 16px;
-  border-radius: 999px;
-  margin-bottom: 22px;
-  color: #f2f6fa;
-  background: rgba(255, 255, 255, 0.13);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 10px 28px rgba(0, 0, 0, 0.1);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.slide .hero-actions .exam-link {
+  background: #f3f7fb;
+  color: #33495e;
+  box-shadow: 0 6px 22px #1a2e4333;
+}
+.slide .hero-actions .exam-link:hover,
+.slide .hero-actions .exam-link:focus-visible {
+  background: white;
 }
 .slide h2 {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 46px;
   line-height: 1.35;
   font-weight: 800;
@@ -557,7 +566,7 @@ html:lang(en) .res-meta div span {
 .hero-arrow.next {
   right: 24px;
 }
-.dots {
+.slide-controls {
   position: absolute;
   bottom: 18px;
   left: 50%;
@@ -565,8 +574,8 @@ html:lang(en) .res-meta div span {
   z-index: 6;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 12px;
+  gap: 5px;
+  padding: 3px 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.24);
@@ -574,20 +583,46 @@ html:lang(en) .res-meta div span {
   -webkit-backdrop-filter: blur(16px) saturate(180%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
-.dots button {
+.dots {
+  display: flex;
+  align-items: center;
+}
+.slide-controls button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: white;
+  border-radius: 50%;
+}
+.slide-controls button:hover {
+  background: #ffffff24;
+}
+.dots button::before {
+  content: "";
   width: 8px;
   height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.38);
-  transition:
-    width 0.25s,
-    background 0.25s,
-    box-shadow 0.25s;
+  border-radius: 12px;
+  background: #ffffff88;
+  transition: width 0.25s;
 }
-.dots button.active {
-  width: 26px;
-  background: #fff;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+.dots button.active::before {
+  width: 24px;
+  background: white;
+}
+#autoplay::before {
+  content: "";
+  height: 12px;
+  width: 4px;
+  border-inline: 3px solid currentColor;
+}
+#autoplay.paused::before {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid currentColor;
+  border-right: 0;
+  margin-left: 3px;
 }
 
 /* ---------- 学院快捷入口 ---------- */
@@ -668,7 +703,7 @@ html:lang(en) .res-meta div span {
   justify-content: center;
   background: linear-gradient(145deg, rgba(87, 105, 124, 0.96), rgba(48, 63, 77, 0.92));
   color: #fff;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.5px;
@@ -683,9 +718,9 @@ html:lang(en) .res-meta div span {
 }
 .college-copy b {
   display: block;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 21px;
-  color: var(--red-deep);
+  color: var(--brand-deep);
   letter-spacing: 1px;
 }
 .college-copy span {
@@ -698,7 +733,7 @@ html:lang(en) .res-meta div span {
   position: relative;
   z-index: 1;
   margin-left: auto;
-  color: var(--red);
+  color: var(--brand);
   font-size: 24px;
   transition: transform 0.25s;
 }
@@ -753,7 +788,7 @@ html:lang(en) .res-meta div span {
   margin-bottom: 8px;
 }
 .feature-news .cap h3 {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 23px;
   line-height: 1.5;
   font-weight: 700;
@@ -783,7 +818,7 @@ html:lang(en) .res-meta div span {
 }
 .news-item:hover,
 .news-item:focus-visible {
-  background: var(--red-soft);
+  background: var(--brand-soft);
   outline: none;
 }
 .news-item .date {
@@ -796,8 +831,8 @@ html:lang(en) .res-meta div span {
 .news-item .date b {
   display: block;
   font-size: 24px;
-  font-family: var(--serif);
-  color: var(--red);
+  font-family: var(--sans);
+  color: var(--brand);
   line-height: 1.1;
 }
 .news-item .date span {
@@ -818,7 +853,7 @@ html:lang(en) .res-meta div span {
   transition: color 0.2s;
 }
 .news-item:hover .txt h4 {
-  color: var(--red);
+  color: var(--brand);
 }
 .news-item .txt p {
   font-size: 13px;
@@ -831,12 +866,34 @@ html:lang(en) .res-meta div span {
 .news-item .tag {
   flex-shrink: 0;
   font-size: 12px;
-  color: var(--red);
-  border: 1px solid var(--red);
+  color: var(--brand);
+  border: 1px solid var(--brand);
   border-radius: 3px;
   padding: 2px 8px;
 }
 
+/* 学院卡片与快捷入口一一对应 */
+@media (min-width: 769px) {
+  #colleges .topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#colleges .cover {
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+#colleges .cover img {
+  max-width: 330px;
+  aspect-ratio: 3.12;
+}
+#colleges .body p {
+  display: block;
+  overflow: visible;
+}
+#colleges .body {
+  padding: 20px 24px;
+}
 /* ---------- 专题推荐 ---------- */
 .topic-grid {
   display: grid;
@@ -902,8 +959,8 @@ html:lang(en) .res-meta div span {
 }
 .topic-card .body h3 {
   font-size: 17px;
-  font-family: var(--serif);
-  color: var(--red-deep);
+  font-family: var(--sans);
+  color: var(--brand-deep);
   margin-bottom: 8px;
 }
 .topic-card .body p {
@@ -917,7 +974,7 @@ html:lang(en) .res-meta div span {
 .topic-card .go {
   margin-top: 12px;
   font-size: 13px;
-  color: var(--red);
+  color: var(--brand);
 }
 .topic-card .go::after {
   content: " →";
@@ -937,7 +994,7 @@ html:lang(en) .res-meta div span {
   border: 1px solid rgba(255, 255, 255, 0.76);
   border-radius: 22px;
   padding: 26px 22px;
-  border-top: 3px solid var(--red);
+  border-top: 3px solid var(--brand);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   box-shadow:
@@ -961,7 +1018,7 @@ html:lang(en) .res-meta div span {
   width: 48px;
   height: 48px;
   border-radius: 10px;
-  background: var(--red-soft);
+  background: var(--brand-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -970,13 +1027,13 @@ html:lang(en) .res-meta div span {
 .res-icon svg {
   width: 26px;
   height: 26px;
-  stroke: var(--red);
+  stroke: var(--brand);
   fill: none;
   stroke-width: 1.7;
 }
 .res-card h3 {
   font-size: 16.5px;
-  font-family: var(--serif);
+  font-family: var(--sans);
   color: var(--ink);
   margin-bottom: 10px;
   line-height: 1.5;
@@ -996,8 +1053,8 @@ html:lang(en) .res-meta div span {
 .res-meta div b {
   display: block;
   font-size: 20px;
-  color: var(--red);
-  font-family: var(--serif);
+  color: var(--brand);
+  font-family: var(--sans);
 }
 .res-meta div span {
   font-size: 12px;
@@ -1040,7 +1097,7 @@ html:lang(en) .res-meta div span {
   width: 66px;
   height: 74px;
   border-radius: 8px;
-  background: var(--red);
+  background: var(--brand);
   color: #fff;
   text-align: center;
   padding-top: 10px;
@@ -1048,7 +1105,7 @@ html:lang(en) .res-meta div span {
 .event-date b {
   display: block;
   font-size: 26px;
-  font-family: var(--serif);
+  font-family: var(--sans);
   line-height: 1;
 }
 .event-date span {
@@ -1057,7 +1114,7 @@ html:lang(en) .res-meta div span {
 }
 .event-info h3 {
   font-size: 16px;
-  font-family: var(--serif);
+  font-family: var(--sans);
   color: var(--ink);
   margin-bottom: 6px;
   line-height: 1.45;
@@ -1073,12 +1130,12 @@ html:lang(en) .res-meta div span {
 .event-info .loc {
   margin-top: 8px;
   font-size: 12.5px;
-  color: var(--gold);
+  color: var(--brand);
 }
 
 /* ---------- 数据条 ---------- */
 .stats {
-  background: linear-gradient(120deg, var(--red-deep), var(--red));
+  background: linear-gradient(120deg, var(--brand-deep), var(--brand));
   color: #fff;
   padding: 52px 0;
 }
@@ -1091,7 +1148,7 @@ html:lang(en) .res-meta div span {
 .stat b {
   display: block;
   font-size: 40px;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -1134,7 +1191,7 @@ html:lang(en) .res-meta div span {
   padding: 3px;
 }
 .footer-brand .cn {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 21px;
   color: #fff;
   letter-spacing: 2px;
@@ -1215,7 +1272,7 @@ html:lang(en) .res-meta div span {
   transform: translateY(0);
 }
 .to-top:hover {
-  background: var(--red-deep);
+  background: var(--brand-deep);
 }
 
 /* ---------- 详情、目录与搜索结果 ---------- */
@@ -1255,7 +1312,7 @@ html:has(.modal-mask[open]) {
   text-decoration: underline;
 }
 .back {
-  color: var(--red);
+  color: var(--brand);
   margin-bottom: 16px;
 }
 .result {
@@ -1266,11 +1323,11 @@ html:has(.modal-mask[open]) {
 }
 .result:hover,
 .result:focus-visible {
-  background: var(--red-soft);
+  background: var(--brand-soft);
 }
 .result small {
   display: block;
-  color: var(--red);
+  color: var(--brand);
   margin-bottom: 3px;
 }
 .result span {
@@ -1323,23 +1380,23 @@ html:has(.modal-mask[open]) {
   z-index: 2;
 }
 .modal-close:hover {
-  background: var(--red-soft);
-  color: var(--red);
+  background: var(--brand-soft);
+  color: var(--brand);
 }
 .modal-inner {
   padding: 40px 44px;
 }
 .modal-inner .m-kicker {
   font-size: 13px;
-  color: var(--red);
+  color: var(--brand);
   letter-spacing: 2px;
   margin-bottom: 10px;
 }
 .modal-inner h2 {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 27px;
   line-height: 1.5;
-  color: var(--red-deep);
+  color: var(--brand-deep);
   margin-bottom: 14px;
 }
 .modal-inner .m-meta {
@@ -1386,6 +1443,49 @@ html:has(.modal-mask[open]) {
   transform: translateX(-50%) translateY(0);
 }
 
+/* 键盘操作 */
+.sr-only,
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip-link:focus {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 110;
+  padding: 12px;
+  background: white;
+  color: var(--brand-deep);
+}
+body :is(a, button, [role="button"]):focus-visible {
+  outline: 3px solid #4277a7;
+  outline-offset: 3px;
+}
+.hero :is(a, button):focus-visible,
+.footer :is(button, a):focus-visible,
+.topbar a:focus-visible {
+  outline-color: white;
+}
+body a.card-link:focus-visible {
+  outline-offset: -4px;
+}
+:where(a, button, [tabindex]) {
+  scroll-margin-top: 104px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
 /* ---------- 响应式 ---------- */
 @media (min-width: 1025px) and (max-width: 1280px) {
   .header-inner {
@@ -1398,11 +1498,6 @@ html:has(.modal-mask[open]) {
 @media (min-width: 601px) and (max-width: 1340px) {
   .slide-inner {
     padding-inline: 82px;
-  }
-}
-@media (max-width: 1280px) {
-  .brand-text .en {
-    display: block;
   }
 }
 @media (max-width: 380px) {
@@ -1427,6 +1522,10 @@ html:has(.modal-mask[open]) {
   .section-head {
     gap: 6px;
     flex-wrap: wrap;
+  }
+  .slide .hero-actions .btn {
+    padding-inline: 10px;
+    font-size: 13px;
   }
   .hero .slides {
     height: 450px;
@@ -1516,6 +1615,10 @@ html:has(.modal-mask[open]) {
   .slides {
     height: 440px;
   }
+  .slide:first-child .slide-bg::after {
+    background-size: auto 58%;
+    opacity: 0.55;
+  }
   .slide-inner {
     padding-bottom: 82px;
   }
@@ -1549,6 +1652,9 @@ html:has(.modal-mask[open]) {
   }
 }
 @media (max-width: 900px) {
+  body {
+    background-attachment: scroll;
+  }
   .topbar .top-left {
     display: none;
   }
@@ -1571,6 +1677,9 @@ html:has(.modal-mask[open]) {
   }
   .section {
     padding: 44px 0;
+  }
+  #mobileSearch input {
+    font-size: 16px;
   }
   .header-inner {
     height: 72px;
@@ -1597,11 +1706,36 @@ html:has(.modal-mask[open]) {
   .slides {
     height: 420px;
   }
+  .slide:first-child .slide-bg::after {
+    background-size: auto 40%;
+    background-position: calc(50% + 24px) bottom;
+    mask-image: linear-gradient(transparent 57%, black 88%);
+    opacity: 0.54;
+  }
+  .hero-actions {
+    margin-top: 20px;
+    gap: 8px;
+  }
+  .hero-actions .btn {
+    padding: 12px 14px;
+    letter-spacing: 0;
+    font-size: 14px;
+  }
+  html:lang(en) .hero-actions .btn::after,
+  .hero-actions .btn:last-child::after {
+    display: none;
+  }
+  .slide-controls {
+    bottom: 12px;
+  }
   .slide-inner {
     padding-bottom: 54px;
   }
   .slide .btn {
     margin-top: 20px;
+  }
+  .hero-actions .btn {
+    margin-top: 0;
   }
   .modal-mask {
     padding: 12px;

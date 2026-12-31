@@ -9,9 +9,12 @@
       data-en-content="Explore the virtual UniXNU campus, colleges, research, admissions and events."
       content="UniXNU 大学官方网站，展示学校概况、教育教学、科学研究、招生信息与校园文化。"
     />
+    <meta name="theme-color" content="#384755" />
+    <link rel="icon" href="assets/images/crest-small.png" />
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#top" data-en="Skip to main content">跳到主要内容</a>
     <!-- ===== 顶部工具条 ===== -->
     <div class="topbar">
       <div class="container">
@@ -34,7 +37,13 @@
     <header class="header" id="header">
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="UniXNU 大学首页" data-en-aria-label="UniXNU home">
-          <img src="assets/images/crest.webp" alt="UniXNU 大学校徽" data-en-alt="UniXNU university crest" />
+          <img
+            width="58"
+            height="58"
+            src="assets/images/crest-small.png"
+            alt="UniXNU 大学校徽"
+            data-en-alt="UniXNU university crest"
+          />
           <span class="brand-text">
             <span class="cn" data-en="UniXNU University">UniXNU 大学</span>
             <span class="en">UNIXNU UNIVERSITY</span>
@@ -73,6 +82,7 @@
 
         <form class="search-box" id="searchForm" role="search">
           <input
+            maxlength="100"
             type="search"
             id="searchInput"
             placeholder="站内搜索"
@@ -80,7 +90,21 @@
             aria-label="站内搜索"
             data-en-aria-label="Search site"
           />
-          <button type="submit" aria-label="搜索" data-en-aria-label="Search">🔍</button>
+          <button type="submit" aria-label="搜索" data-en-aria-label="Search">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+          </button>
         </form>
 
         <button
@@ -98,632 +122,670 @@
       </div>
     </header>
 
-    <!-- ===== 首屏轮播 ===== -->
-    <section class="hero" id="top">
-      <div class="slides" id="slides">
-        <!-- 幻灯片 1 -->
-        <div class="slide active">
-          <div class="slide-bg">
-            <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#2b3844" />
-                  <stop offset="1" stop-color="#5b6b7c" />
-                </linearGradient>
-              </defs>
-              <rect width="1440" height="520" fill="url(#g1)" />
-              <circle cx="1180" cy="120" r="260" fill="rgba(255,255,255,.05)" />
-              <circle cx="1280" cy="380" r="180" fill="rgba(176,138,62,.12)" />
-              <path d="M0,420 C360,360 720,480 1440,390 L1440,520 L0,520 Z" fill="rgba(0,0,0,.18)" />
-            </svg>
+    <main>
+      <h1 class="sr-only" data-en="UniXNU University">UniXNU 大学</h1>
+      <!-- ===== 首屏轮播 ===== -->
+      <section
+        class="hero"
+        id="top"
+        tabindex="-1"
+        aria-label="校园焦点"
+        data-en-aria-label="Campus highlights"
+      >
+        <div class="slides" id="slides">
+          <!-- 幻灯片 1 -->
+          <div class="slide active">
+            <div class="slide-bg">
+              <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#2b3844" />
+                    <stop offset="1" stop-color="#5b6b7c" />
+                  </linearGradient>
+                </defs>
+                <rect width="1440" height="520" fill="url(#g1)" />
+                <circle cx="1180" cy="120" r="260" fill="rgba(255,255,255,.05)" />
+                <circle cx="1280" cy="380" r="180" fill="rgba(176,138,62,.12)" />
+                <path d="M0,420 C360,360 720,480 1440,390 L1440,520 L0,520 Z" fill="rgba(0,0,0,.18)" />
+              </svg>
+            </div>
+            <div class="slide-inner">
+              <h2>
+                <span data-en="Pursue truth with integrity">立德求真，笃行致远</span>
+                <br />
+                <span data-en="Build a university for the future">建设面向未来的创新型大学</span>
+              </h2>
+              <p
+                data-en="Welcome to UniXNU, where a broad education and interdisciplinary research bring curious minds together."
+              >
+                这里是 UniXNU 大学的首页。以通识教育为根基、以交叉研究为特色，欢迎每一位心怀好奇的学习者。
+              </p>
+              <div class="hero-actions">
+                <a class="btn exam-link" href="exam/index.html" data-en="Exam (Chinese)">入学模拟考试</a>
+                <a
+                  class="btn"
+                  href="https://unixnu.com/zh/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-en="About UniXNU"
+                >
+                  了解 UniXNU
+                </a>
+              </div>
+            </div>
           </div>
-          <div class="slide-inner">
-            <h2>
-              <span data-en="Pursue truth with integrity">立德求真，笃行致远</span>
-              <br />
-              <span data-en="Build a university for the future">建设面向未来的创新型大学</span>
-            </h2>
-            <p
-              data-en="Welcome to UniXNU, where a broad education and interdisciplinary research bring curious minds together."
-            >
-              这里是 UniXNU 大学的首页。以通识教育为根基、以交叉研究为特色，欢迎每一位心怀好奇的学习者。
-            </p>
-            <a
-              class="btn"
-              href="https://unixnu.com/zh/"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-en="About UniXNU"
-            >
-              了解 UniXNU
+          <!-- 幻灯片 2 -->
+          <div class="slide" inert>
+            <div class="slide-bg">
+              <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#26323e" />
+                    <stop offset="1" stop-color="#46586a" />
+                  </linearGradient>
+                </defs>
+                <rect width="1440" height="520" fill="url(#g2)" />
+                <g stroke="rgba(255,255,255,.08)" stroke-width="1">
+                  <path d="M0,100 H1440 M0,200 H1440 M0,300 H1440 M0,400 H1440" />
+                  <path d="M120,0 V520 M360,0 V520 M600,0 V520 M840,0 V520 M1080,0 V520 M1320,0 V520" />
+                </g>
+                <circle cx="240" cy="180" r="120" fill="rgba(176,138,62,.14)" />
+              </svg>
+            </div>
+            <div class="slide-inner">
+              <h2>
+                <span data-en="Cross-disciplinary research">交叉学科平台</span>
+                <br />
+                <span data-en="From the lab to everyday life">让基础研究走向真实世界</span>
+              </h2>
+              <p
+                data-en="Our research centers bring together specialists in artificial intelligence, advanced materials and clean energy."
+              >
+                学校在人工智能、先进材料与绿色能源等方向布局多个跨学科研究中心，持续产出高水平成果。
+              </p>
+              <a class="btn" href="#research" data-en="Explore research">查看科研成果</a>
+            </div>
+          </div>
+          <!-- 幻灯片 3 -->
+          <div class="slide" inert>
+            <div class="slide-bg">
+              <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#2a3238" />
+                    <stop offset="1" stop-color="#56687a" />
+                  </linearGradient>
+                </defs>
+                <rect width="1440" height="520" fill="url(#g3)" />
+                <path
+                  d="M0,460 L360,300 L720,420 L1080,260 L1440,400 L1440,520 L0,520 Z"
+                  fill="rgba(0,0,0,.2)"
+                />
+                <circle cx="1150" cy="140" r="90" fill="rgba(255,220,160,.18)" />
+              </svg>
+            </div>
+            <div class="slide-inner">
+              <h2>
+                <span data-en="Find your community">百团云集，青春正好</span>
+                <br />
+                <span data-en="Meet fellow students at UniXNU">在 UniXNU 遇见志同道合的伙伴</span>
+              </h2>
+              <p data-en="Discover lectures, volunteering, sports and the arts throughout the year.">
+                讲座、志愿服务、体育赛事与艺术展演全年不断，丰富的第二课堂让大学生活更加立体。
+              </p>
+              <a class="btn" href="#events" data-en="Browse events">浏览校园活动</a>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="hero-arrow prev"
+          id="prevSlide"
+          aria-label="上一张"
+          data-en-aria-label="Previous slide"
+        >
+          ‹
+        </button>
+        <button class="hero-arrow next" id="nextSlide" aria-label="下一张" data-en-aria-label="Next slide">
+          ›
+        </button>
+        <div class="slide-controls">
+          <button
+            type="button"
+            id="autoplay"
+            aria-controls="slides"
+            aria-label="暂停轮播"
+            data-en-aria-label="Pause slideshow"
+          ></button>
+          <div
+            class="dots"
+            id="dots"
+            role="group"
+            aria-label="轮播指示器"
+            data-en-aria-label="Choose slide"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ===== 学院快捷入口 ===== -->
+      <section class="college-shortcuts" aria-label="学院快捷入口" data-en-aria-label="College shortcuts">
+        <div class="container">
+          <a
+            class="college-link"
+            href="#college-fuxi"
+            aria-label="进入 FUXI 学院"
+            data-en-aria-label="Go to FUXI College"
+          >
+            <span class="college-mark">FX</span>
+            <span class="college-copy">
+              <b data-en="FUXI College">FUXI 学院</b>
+              <span data-en="Interdisciplinary projects and academic exchange">
+                交叉学科 · 创新实践 · 学术交流
+              </span>
+            </span>
+            <span class="college-arrow" aria-hidden="true">→</span>
+          </a>
+          <a
+            class="college-link"
+            href="#college-sheng"
+            aria-label="进入 SHENG 学院"
+            data-en-aria-label="Go to SHENG College"
+          >
+            <span class="college-mark">SH</span>
+            <span class="college-copy">
+              <b data-en="SHENG College">SHENG 学院</b>
+              <span data-en="Systems research and collaborative engineering">
+                系统研究 · 工程实践 · 开放协作
+              </span>
+            </span>
+            <span class="college-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ===== 头条新闻 ===== -->
+      <section class="section" id="news">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" data-en="News">头条新闻</h2>
+              <div class="section-sub">HEADLINE NEWS</div>
+            </div>
+            <button class="more-link" data-list="news" data-en="All news →">查看全部新闻 →</button>
+          </div>
+
+          <div class="news-grid">
+            <a class="feature-news" href="#news" data-news="f1">
+              <div class="ph">
+                <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nf" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#384755" />
+                      <stop offset="1" stop-color="#7d93a8" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="600" height="380" fill="url(#nf)" />
+                  <g fill="rgba(255,255,255,.08)">
+                    <rect x="70" y="120" width="90" height="200" rx="4" />
+                    <rect x="190" y="80" width="110" height="240" rx="4" />
+                    <rect x="330" y="150" width="80" height="170" rx="4" />
+                  </g>
+                  <circle cx="480" cy="90" r="60" fill="rgba(255,255,255,.1)" />
+                </svg>
+              </div>
+              <div class="mask"></div>
+              <div class="cap">
+                <div class="kicker" data-en="Featured">头条</div>
+                <h3 data-en="UniXNU welcomes new students at the 2026 opening ceremony">
+                  UniXNU 大学举行 2026 年开学典礼，迎接新一届学子
+                </h3>
+                <p
+                  data-en="In Central Square, the president encouraged students to stay curious and take responsibility for their learning."
+                >
+                  典礼在学校中心广场举行，校长寄语新生：保持好奇、勇于担当，在求知与实践中成长。
+                </p>
+              </div>
+            </a>
+
+            <ul class="news-list">
+              <li class="news-item" tabindex="0" role="button" data-news="n1">
+                <div class="date">
+                  <b>28</b>
+                  <span data-en="Dec">12月</span>
+                </div>
+                <div class="txt">
+                  <h4 data-en="Students win gold at international innovation competition">
+                    我校团队在国际大学生创新大赛中斩获金奖
+                  </h4>
+                  <p
+                    data-en="A team from several disciplines designed a dispatch system for low-altitude urban deliveries."
+                  >
+                    跨学科项目“城市低空物流调度系统”从全球参赛作品中脱颖而出。
+                  </p>
+                </div>
+                <span class="tag" data-en="Awards">荣誉</span>
+              </li>
+              <li class="news-item" tabindex="0" role="button" data-news="n2">
+                <div class="date">
+                  <b>25</b>
+                  <span data-en="Dec">12月</span>
+                </div>
+                <div class="txt">
+                  <h4 data-en="UniXNU signs agreements with three overseas universities">
+                    UniXNU 与三所海外高校签署合作备忘录
+                  </h4>
+                  <p data-en="The universities plan student exchanges, joint research and summer schools.">
+                    将在学生交换、联合科研与暑期学校等领域开展合作。
+                  </p>
+                </div>
+                <span class="tag" data-en="Global">合作</span>
+              </li>
+              <li class="news-item" tabindex="0" role="button" data-news="n3">
+                <div class="date">
+                  <b>20</b>
+                  <span data-en="Dec">12月</span>
+                </div>
+                <div class="txt">
+                  <h4 data-en="Scholars’ Forum explores AI and the humanities">
+                    新一期“学者讲坛”开讲：探讨人工智能与人文教育
+                  </h4>
+                  <p data-en="Scholars discussed technology ethics and education with students.">
+                    来自多个学科的学者围绕技术伦理与人才培养展开对话。
+                  </p>
+                </div>
+                <span class="tag" data-en="Talks">讲座</span>
+              </li>
+              <li class="news-item" tabindex="0" role="button" data-news="n4">
+                <div class="date">
+                  <b>16</b>
+                  <span data-en="Dec">12月</span>
+                </div>
+                <div class="txt">
+                  <h4 data-en="Library extends hours and adds study seats">
+                    校园图书馆延长夜间开放时间，增设自习座位
+                  </h4>
+                  <p
+                    data-en="During exams the library stays open until 11 pm, with seat reservations and quiet areas."
+                  >
+                    考试周期间开放至 23:00，并提供预约选座与静音区服务。
+                  </p>
+                </div>
+                <span class="tag" data-en="Services">服务</span>
+              </li>
+              <li class="news-item" tabindex="0" role="button" data-news="n5">
+                <div class="date">
+                  <b>10</b>
+                  <span data-en="Dec">12月</span>
+                </div>
+                <div class="txt">
+                  <h4 data-en="Campus solar panels and rainwater system go live">
+                    绿色校园计划启动：屋顶光伏与雨水回收系统投用
+                  </h4>
+                  <p data-en="The project is expected to cut carbon emissions by about 1,200 tonnes a year.">
+                    预计每年减少碳排放约 1200 吨，持续建设绿色低碳校园。
+                  </p>
+                </div>
+                <span class="tag" data-en="Campus">校园</span>
+              </li>
+              <li class="news-item" tabindex="0" role="button" data-news="n6">
+                <div class="date">
+                  <b>03</b>
+                  <span data-en="Dec">12月</span>
+                </div>
+                <div class="txt">
+                  <h4 data-en="Draft 2027 undergraduate admissions policy released">
+                    2027 年本科招生章程（征求意见稿）发布
+                  </h4>
+                  <p
+                    data-en="The final policy will set enrollment targets, subject requirements and selection criteria."
+                  >
+                    招生计划、选考科目要求与录取规则以最终正式文件为准。
+                  </p>
+                </div>
+                <span class="tag" data-en="Admissions">招生</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 学院介绍 ===== -->
+      <section class="section" id="colleges">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" data-en="Colleges">学院设置</h2>
+              <div class="section-sub">COLLEGES &amp; SCHOOLS</div>
+            </div>
+            <button class="more-link" data-list="colleges" data-en="College guide →">查看学院介绍 →</button>
+          </div>
+          <div class="topic-grid">
+            <article class="topic-card" id="college-fuxi">
+              <div class="cover">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1262"
+                  height="405"
+                  src="assets/images/fuxi.webp"
+                  alt="UniXNU-fuxi 学院标识"
+                  data-en-alt="FUXI College logo"
+                />
+              </div>
+              <div class="body">
+                <h3 data-en="FUXI College">FUXI 学院</h3>
+                <p
+                  data-en="Students work across disciplines, share research and learn to solve practical problems."
+                >
+                  聚焦交叉学科、创新实践与学术交流，培养具备系统思维和实践能力的复合型人才。
+                </p>
+                <span class="go" data-en="Visit college">进入学院</span>
+              </div>
+              <a
+                class="card-link"
+                href="https://github.com/UniXNU/UniXNU-fuxi"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="打开 FUXI 学院 GitHub 仓库"
+                data-en-aria-label="Open FUXI College on GitHub"
+              ></a>
+            </article>
+            <article class="topic-card" id="college-sheng">
+              <div class="cover">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1264"
+                  height="401"
+                  src="assets/images/sheng.webp"
+                  alt="UniXNU-sheng 学院标识"
+                  data-en-alt="SHENG College logo"
+                />
+              </div>
+              <div class="body">
+                <h3 data-en="SHENG College">SHENG 学院</h3>
+                <p
+                  data-en="Students combine systems research with engineering practice to test ideas and develop applications."
+                >
+                  围绕系统研究、工程实践与开放协作，推动基础研究、技术验证和产业应用协同发展。
+                </p>
+                <span class="go" data-en="Visit college">进入学院</span>
+              </div>
+              <a
+                class="card-link"
+                href="https://github.com/UniXNU/UniXNU-sheng"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="打开 SHENG 学院 GitHub 仓库"
+                data-en-aria-label="Open SHENG College on GitHub"
+              ></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 专题推荐 ===== -->
+      <section class="section" id="topics">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" data-en="Special topics">专题推荐</h2>
+              <div class="section-sub">SPECIAL TOPICS</div>
+            </div>
+            <button class="more-link" data-list="topics" data-en="All topics →">更多专题 →</button>
+          </div>
+          <div class="topic-grid">
+            <a class="topic-card" href="#topics" data-news="t1">
+              <div class="cover">
+                <svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice">
+                  <rect width="300" height="132" fill="#5b6b7c" />
+                  <circle cx="240" cy="30" r="50" fill="rgba(255,255,255,.08)" />
+                </svg>
+              </div>
+              <div class="body">
+                <h3 data-en="Undergraduate admissions">本科招生专题</h3>
+                <p data-en="Explore majors, application requirements and past admission scores.">
+                  招生政策、专业介绍、历年分数与咨询通道一站式了解。
+                </p>
+                <span class="go" data-en="Read more">进入专题</span>
+              </div>
+            </a>
+            <a class="topic-card" href="#topics" data-news="t2">
+              <div class="cover">
+                <svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice">
+                  <rect width="300" height="132" fill="#46586a" />
+                  <g stroke="rgba(255,255,255,.12)">
+                    <path d="M0,44H300M0,88H300M75,0V132M150,0V132M225,0V132" />
+                  </g>
+                </svg>
+              </div>
+              <div class="body">
+                <h3 data-en="Graduate studies">研究生教育</h3>
+                <p data-en="Learn about supervisors, degree programs, funding and applications.">
+                  导师队伍、培养方案、奖助体系与报名流程说明。
+                </p>
+                <span class="go" data-en="Read more">进入专题</span>
+              </div>
+            </a>
+            <a class="topic-card" href="#topics" data-news="t3">
+              <div class="cover">
+                <svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice">
+                  <rect width="300" height="132" fill="#6b7c8c" />
+                  <circle cx="60" cy="90" r="46" fill="rgba(255,255,255,.1)" />
+                </svg>
+              </div>
+              <div class="body">
+                <h3 data-en="International exchange">国际交流</h3>
+                <p data-en="Explore exchange programs, overseas summer schools and joint degrees.">
+                  交换生项目、海外暑期学校与联合培养机会。
+                </p>
+                <span class="go" data-en="Read more">进入专题</span>
+              </div>
+            </a>
+            <a class="topic-card" href="#topics" data-news="t4">
+              <div class="cover">
+                <svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice">
+                  <rect width="300" height="132" fill="#46586a" />
+                  <path d="M0,110 C80,70 160,120 300,70 L300,132 L0,132Z" fill="rgba(255,255,255,.1)" />
+                </svg>
+              </div>
+              <div class="body">
+                <h3 data-en="Open day">校园开放日</h3>
+                <p data-en="Plan a campus visit, tour labs and meet the admissions team.">
+                  预约参观、实验室体验与招生咨询日程安排。
+                </p>
+                <span class="go" data-en="Read more">进入专题</span>
+              </div>
             </a>
           </div>
         </div>
-        <!-- 幻灯片 2 -->
-        <div class="slide">
-          <div class="slide-bg">
-            <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#26323e" />
-                  <stop offset="1" stop-color="#46586a" />
-                </linearGradient>
-              </defs>
-              <rect width="1440" height="520" fill="url(#g2)" />
-              <g stroke="rgba(255,255,255,.08)" stroke-width="1">
-                <path d="M0,100 H1440 M0,200 H1440 M0,300 H1440 M0,400 H1440" />
-                <path d="M120,0 V520 M360,0 V520 M600,0 V520 M840,0 V520 M1080,0 V520 M1320,0 V520" />
-              </g>
-              <circle cx="240" cy="180" r="120" fill="rgba(176,138,62,.14)" />
-            </svg>
-          </div>
-          <div class="slide-inner">
-            <h2>
-              <span data-en="Cross-disciplinary research">交叉学科平台</span>
-              <br />
-              <span data-en="From the lab to everyday life">让基础研究走向真实世界</span>
-            </h2>
-            <p
-              data-en="Our research centers bring together specialists in artificial intelligence, advanced materials and clean energy."
-            >
-              学校在人工智能、先进材料与绿色能源等方向布局多个跨学科研究中心，持续产出高水平成果。
-            </p>
-            <a class="btn" href="#research" data-en="Explore research">查看科研成果</a>
-          </div>
-        </div>
-        <!-- 幻灯片 3 -->
-        <div class="slide">
-          <div class="slide-bg">
-            <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#2a3238" />
-                  <stop offset="1" stop-color="#56687a" />
-                </linearGradient>
-              </defs>
-              <rect width="1440" height="520" fill="url(#g3)" />
-              <path
-                d="M0,460 L360,300 L720,420 L1080,260 L1440,400 L1440,520 L0,520 Z"
-                fill="rgba(0,0,0,.2)"
-              />
-              <circle cx="1150" cy="140" r="90" fill="rgba(255,220,160,.18)" />
-            </svg>
-          </div>
-          <div class="slide-inner">
-            <h2>
-              <span data-en="Find your community">百团云集，青春正好</span>
-              <br />
-              <span data-en="Meet fellow students at UniXNU">在 UniXNU 遇见志同道合的伙伴</span>
-            </h2>
-            <p data-en="Discover lectures, volunteering, sports and the arts throughout the year.">
-              讲座、志愿服务、体育赛事与艺术展演全年不断，丰富的第二课堂让大学生活更加立体。
-            </p>
-            <a class="btn" href="#events" data-en="Browse events">浏览校园活动</a>
-          </div>
-        </div>
-      </div>
+      </section>
 
-      <button class="hero-arrow prev" id="prevSlide" aria-label="上一张" data-en-aria-label="Previous slide">
-        ‹
-      </button>
-      <button class="hero-arrow next" id="nextSlide" aria-label="下一张" data-en-aria-label="Next slide">
-        ›
-      </button>
-      <div
-        class="dots"
-        id="dots"
-        role="group"
-        aria-label="轮播指示器"
-        data-en-aria-label="Choose slide"
-      ></div>
-    </section>
-
-    <!-- ===== 学院快捷入口 ===== -->
-    <section class="college-shortcuts" aria-label="学院快捷入口" data-en-aria-label="College shortcuts">
-      <div class="container">
-        <a
-          class="college-link"
-          href="#college-fuxi"
-          aria-label="进入 FUXI 学院"
-          data-en-aria-label="Go to FUXI College"
-        >
-          <span class="college-mark">FX</span>
-          <span class="college-copy">
-            <b data-en="FUXI College">FUXI 学院</b>
-            <span data-en="Interdisciplinary projects and academic exchange">
-              交叉学科 · 创新实践 · 学术交流
-            </span>
-          </span>
-          <span class="college-arrow" aria-hidden="true">→</span>
-        </a>
-        <a
-          class="college-link"
-          href="#college-sheng"
-          aria-label="进入 SHENG 学院"
-          data-en-aria-label="Go to SHENG College"
-        >
-          <span class="college-mark">SH</span>
-          <span class="college-copy">
-            <b data-en="SHENG College">SHENG 学院</b>
-            <span data-en="Systems research and collaborative engineering">
-              系统研究 · 工程实践 · 开放协作
-            </span>
-          </span>
-          <span class="college-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ===== 头条新闻 ===== -->
-    <section class="section" id="news">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" data-en="News">头条新闻</h2>
-            <div class="section-sub">HEADLINE NEWS</div>
-          </div>
-          <button class="more-link" data-list="news" data-en="All news →">查看全部新闻 →</button>
-        </div>
-
-        <div class="news-grid">
-          <a class="feature-news" href="#news" data-news="f1">
-            <div class="ph">
-              <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <defs>
-                  <linearGradient id="nf" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#384755" />
-                    <stop offset="1" stop-color="#7d93a8" />
-                  </linearGradient>
-                </defs>
-                <rect width="600" height="380" fill="url(#nf)" />
-                <g fill="rgba(255,255,255,.08)">
-                  <rect x="70" y="120" width="90" height="200" rx="4" />
-                  <rect x="190" y="80" width="110" height="240" rx="4" />
-                  <rect x="330" y="150" width="80" height="170" rx="4" />
-                </g>
-                <circle cx="480" cy="90" r="60" fill="rgba(255,255,255,.1)" />
-              </svg>
+      <!-- ===== 科研成果 ===== -->
+      <section class="section research" id="research">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" data-en="Research highlights">科研成果</h2>
+              <div class="section-sub">RESEARCH HIGHLIGHTS</div>
             </div>
-            <div class="mask"></div>
-            <div class="cap">
-              <div class="kicker" data-en="Featured">头条</div>
-              <h3 data-en="UniXNU welcomes new students at the 2026 opening ceremony">
-                UniXNU 大学举行 2026 年开学典礼，迎接新一届学子
-              </h3>
+            <button class="more-link" data-list="research" data-en="All projects →">更多成果 →</button>
+          </div>
+          <div class="research-grid">
+            <article class="res-card" id="materials">
+              <div class="res-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </div>
+              <h3 data-en="Selenium-rich materials at UniXNU">新型高效油腻讯富硒材料</h3>
               <p
-                data-en="In Central Square, the president encouraged students to stay curious and take responsibility for their learning."
+                data-en="The team improved conversion efficiency and completed 1,200 hours of stability testing."
               >
-                典礼在学校中心广场举行，校长寄语新生：保持好奇、勇于担当，在求知与实践中成长。
+                研究团队提升了材料的转换效率，并完成了 1200 小时的连续稳定性测试。
               </p>
-            </div>
-          </a>
-
-          <ul class="news-list">
-            <li class="news-item" tabindex="0" role="button" data-news="n1">
-              <div class="date">
-                <b>28</b>
-                <span data-en="Dec">12月</span>
+              <div class="res-meta">
+                <div>
+                  <b>26.4%</b>
+                  <span data-en="Certified efficiency">认证效率</span>
+                </div>
+                <div>
+                  <b>1200h</b>
+                  <span data-en="Stability test">稳定性测试</span>
+                </div>
               </div>
-              <div class="txt">
-                <h4 data-en="Students win gold at international innovation competition">
-                  我校团队在国际大学生创新大赛中斩获金奖
-                </h4>
-                <p
-                  data-en="A team from several disciplines designed a dispatch system for low-altitude urban deliveries."
-                >
-                  跨学科项目“城市低空物流调度系统”从全球参赛作品中脱颖而出。
-                </p>
+            </article>
+            <article class="res-card" id="ai">
+              <div class="res-icon">
+                <svg viewBox="0 0 24 24">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <path d="M9 9h6v6H9z" />
+                  <path d="M4 10H2M4 14H2M22 10h-2M22 14h-2M10 4V2M14 4V2M10 22v-2M14 22v-2" />
+                </svg>
               </div>
-              <span class="tag" data-en="Awards">荣誉</span>
-            </li>
-            <li class="news-item" tabindex="0" role="button" data-news="n2">
-              <div class="date">
-                <b>25</b>
-                <span data-en="Dec">12月</span>
+              <h3 data-en="SHENG model for edge devices">面向边缘设备的轻量化 SHENG 模型</h3>
+              <p data-en="Compression and distillation reduce energy use while preserving accuracy.">
+                提出一种压缩与蒸馏联合训练方法，在保持精度的同时显著降低端侧推理能耗。
+              </p>
+              <div class="res-meta">
+                <div>
+                  <b>78%</b>
+                  <span data-en="Size reduction">体积压缩</span>
+                </div>
+                <div>
+                  <b>3.2×</b>
+                  <span data-en="Speedup">推理提速</span>
+                </div>
               </div>
-              <div class="txt">
-                <h4 data-en="UniXNU signs agreements with three overseas universities">
-                  UniXNU 与三所海外高校签署合作备忘录
-                </h4>
-                <p data-en="The universities plan student exchanges, joint research and summer schools.">
-                  将在学生交换、联合科研与暑期学校等领域开展合作。
-                </p>
+            </article>
+            <article class="res-card" id="water">
+              <div class="res-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 3c4 4 6 7 6 10a6 6 0 1 1-12 0c0-3 2-6 6-10z" /></svg>
               </div>
-              <span class="tag" data-en="Global">合作</span>
-            </li>
-            <li class="news-item" tabindex="0" role="button" data-news="n3">
-              <div class="date">
-                <b>20</b>
-                <span data-en="Dec">12月</span>
-              </div>
-              <div class="txt">
-                <h4 data-en="Scholars’ Forum explores AI and the humanities">
-                  新一期“学者讲坛”开讲：探讨人工智能与人文教育
-                </h4>
-                <p data-en="Scholars discussed technology ethics and education with students.">
-                  来自多个学科的学者围绕技术伦理与人才培养展开对话。
-                </p>
-              </div>
-              <span class="tag" data-en="Talks">讲座</span>
-            </li>
-            <li class="news-item" tabindex="0" role="button" data-news="n4">
-              <div class="date">
-                <b>16</b>
-                <span data-en="Dec">12月</span>
-              </div>
-              <div class="txt">
-                <h4 data-en="Library extends hours and adds study seats">
-                  校园图书馆延长夜间开放时间，增设自习座位
-                </h4>
-                <p
-                  data-en="During exams the library stays open until 11 pm, with seat reservations and quiet areas."
-                >
-                  考试周期间开放至 23:00，并提供预约选座与静音区服务。
-                </p>
-              </div>
-              <span class="tag" data-en="Services">服务</span>
-            </li>
-            <li class="news-item" tabindex="0" role="button" data-news="n5">
-              <div class="date">
-                <b>10</b>
-                <span data-en="Dec">12月</span>
-              </div>
-              <div class="txt">
-                <h4 data-en="Campus solar panels and rainwater system go live">
-                  绿色校园计划启动：屋顶光伏与雨水回收系统投用
-                </h4>
-                <p data-en="The project is expected to cut carbon emissions by about 1,200 tonnes a year.">
-                  预计每年减少碳排放约 1200 吨，持续建设绿色低碳校园。
-                </p>
-              </div>
-              <span class="tag" data-en="Campus">校园</span>
-            </li>
-            <li class="news-item" tabindex="0" role="button" data-news="n6">
-              <div class="date">
-                <b>03</b>
-                <span data-en="Dec">12月</span>
-              </div>
-              <div class="txt">
-                <h4 data-en="Draft 2027 undergraduate admissions policy released">
-                  2027 年本科招生章程（征求意见稿）发布
-                </h4>
-                <p
-                  data-en="The final policy will set enrollment targets, subject requirements and selection criteria."
-                >
-                  招生计划、选考科目要求与录取规则以最终正式文件为准。
-                </p>
-              </div>
-              <span class="tag" data-en="Admissions">招生</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 学院介绍 ===== -->
-    <section class="section" id="colleges">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" data-en="Colleges">学院设置</h2>
-            <div class="section-sub">COLLEGES &amp; SCHOOLS</div>
-          </div>
-          <button class="more-link" data-list="colleges" data-en="College guide →">查看学院介绍 →</button>
-        </div>
-        <div class="topic-grid">
-          <article class="topic-card" id="college-fuxi">
-            <div class="cover">
-              <img src="assets/images/fuxi.webp" alt="UniXNU-fuxi 学院标识" data-en-alt="FUXI College logo" />
-            </div>
-            <div class="body">
-              <h3 data-en="FUXI College">FUXI 学院</h3>
+              <h3 data-en="Urban water monitoring">城市水环境智能监测系统</h3>
               <p
-                data-en="Students work across disciplines, share research and learn to solve practical problems."
+                data-en="Sensor networks and predictive models identify pollution sources and warn of water quality risks."
               >
-                聚焦交叉学科、创新实践与学术交流，培养具备系统思维和实践能力的复合型人才。
+                融合传感器网络与预测模型，实现对流域水质的实时预警与溯源。
               </p>
-              <span class="go" data-en="Visit college">进入学院</span>
-            </div>
-            <a
-              class="card-link"
-              href="https://github.com/UniXNU/UniXNU-fuxi"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="打开 FUXI 学院 GitHub 仓库"
-              data-en-aria-label="Open FUXI College on GitHub"
-            ></a>
-          </article>
-          <article class="topic-card" id="college-sheng">
-            <div class="cover">
-              <img
-                src="assets/images/sheng.webp"
-                alt="UniXNU-sheng 学院标识"
-                data-en-alt="SHENG College logo"
-              />
-            </div>
-            <div class="body">
-              <h3 data-en="SHENG College">SHENG 学院</h3>
+              <div class="res-meta">
+                <div>
+                  <b>42</b>
+                  <span data-en="Stations">监测站点</span>
+                </div>
+                <div>
+                  <b>96%</b>
+                  <span data-en="Alert accuracy">预警准确率</span>
+                </div>
+              </div>
+            </article>
+            <article class="res-card" id="humanities">
+              <div class="res-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16l4-6 3 3 5-7" /></svg>
+              </div>
+              <h3 data-en="Digitizing historical texts">数字人文与古籍智能整理</h3>
               <p
-                data-en="Students combine systems research with engineering practice to test ideas and develop applications."
+                data-en="Text recognition and knowledge graphs help researchers compare and search historical documents."
               >
-                围绕系统研究、工程实践与开放协作，推动基础研究、技术验证和产业应用协同发展。
+                构建古籍文本识别与知识图谱平台，辅助研究者进行文献比对与语义检索。
               </p>
-              <span class="go" data-en="Visit college">进入学院</span>
-            </div>
-            <a
-              class="card-link"
-              href="https://github.com/UniXNU/UniXNU-sheng"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="打开 SHENG 学院 GitHub 仓库"
-              data-en-aria-label="Open SHENG College on GitHub"
-            ></a>
-          </article>
+              <div class="res-meta">
+                <div>
+                  <b data-en="180K">18万</b>
+                  <span data-en="Pages digitized">页数字化</span>
+                </div>
+                <div>
+                  <b>99.1%</b>
+                  <span data-en="Accuracy">识别率</span>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== 专题推荐 ===== -->
-    <section class="section" id="topics">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" data-en="Special topics">专题推荐</h2>
-            <div class="section-sub">SPECIAL TOPICS</div>
+      <!-- ===== 校园活动 ===== -->
+      <section class="section" id="events">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" data-en="Campus events">校园活动</h2>
+              <div class="section-sub">CAMPUS EVENTS</div>
+            </div>
+            <button class="more-link" data-list="events" data-en="Calendar →">活动日历 →</button>
           </div>
-          <button class="more-link" data-list="topics" data-en="All topics →">更多专题 →</button>
+          <div class="event-grid">
+            <article class="event-card" tabindex="0" role="button" data-news="e1">
+              <div class="event-date">
+                <b>18</b>
+                <span data-en="Jan">1月</span>
+              </div>
+              <div class="event-info">
+                <h3 data-en="New Year concert">新年交响音乐会</h3>
+                <p data-en="Student ensembles perform symphonic classics and original works.">
+                  校艺术团与学生交响乐团联袂演出，曲目涵盖经典与当代作品。
+                </p>
+                <div class="loc" data-en="📍 Auditorium · 7 pm">📍 大学礼堂 · 19:00</div>
+              </div>
+            </article>
+            <article class="event-card" tabindex="0" role="button" data-news="e2">
+              <div class="event-date">
+                <b>22</b>
+                <span data-en="Jan">1月</span>
+              </div>
+              <div class="event-info">
+                <h3 data-en="Winter fieldwork exhibition">寒假社会实践成果展</h3>
+                <p data-en="Students share work on rural development, community service and social research.">
+                  展示学生在乡村振兴、社区服务与调研走访中的实践成果。
+                </p>
+                <div class="loc" data-en="📍 Library lobby · All day">📍 图书馆一层展厅 · 全天</div>
+              </div>
+            </article>
+            <article class="event-card" tabindex="0" role="button" data-news="e3">
+              <div class="event-date">
+                <b>08</b>
+                <span data-en="Feb">2月</span>
+              </div>
+              <div class="event-info">
+                <h3 data-en="Online open day">新春校园开放日（线上）</h3>
+                <p data-en="Take a virtual tour of campus and labs and ask admissions staff your questions.">
+                  招生老师在线答疑，云游校园与实验室，欢迎考生及家长参与。
+                </p>
+                <div class="loc" data-en="📍 Online · 10 am">📍 线上直播间 · 10:00</div>
+              </div>
+            </article>
+          </div>
         </div>
-        <div class="topic-grid">
-          <a class="topic-card" href="#topics" data-news="t1">
-            <div class="cover">
-              <svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice">
-                <rect width="300" height="132" fill="#5b6b7c" />
-                <circle cx="240" cy="30" r="50" fill="rgba(255,255,255,.08)" />
-              </svg>
-            </div>
-            <div class="body">
-              <h3 data-en="Undergraduate admissions">本科招生专题</h3>
-              <p data-en="Explore majors, application requirements and past admission scores.">
-                招生政策、专业介绍、历年分数与咨询通道一站式了解。
-              </p>
-              <span class="go" data-en="Read more">进入专题</span>
-            </div>
-          </a>
-          <a class="topic-card" href="#topics" data-news="t2">
-            <div class="cover">
-              <svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice">
-                <rect width="300" height="132" fill="#46586a" />
-                <g stroke="rgba(255,255,255,.12)">
-                  <path d="M0,44H300M0,88H300M75,0V132M150,0V132M225,0V132" />
-                </g>
-              </svg>
-            </div>
-            <div class="body">
-              <h3 data-en="Graduate studies">研究生教育</h3>
-              <p data-en="Learn about supervisors, degree programs, funding and applications.">
-                导师队伍、培养方案、奖助体系与报名流程说明。
-              </p>
-              <span class="go" data-en="Read more">进入专题</span>
-            </div>
-          </a>
-          <a class="topic-card" href="#topics" data-news="t3">
-            <div class="cover">
-              <svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice">
-                <rect width="300" height="132" fill="#6b7c8c" />
-                <circle cx="60" cy="90" r="46" fill="rgba(255,255,255,.1)" />
-              </svg>
-            </div>
-            <div class="body">
-              <h3 data-en="International exchange">国际交流</h3>
-              <p data-en="Explore exchange programs, overseas summer schools and joint degrees.">
-                交换生项目、海外暑期学校与联合培养机会。
-              </p>
-              <span class="go" data-en="Read more">进入专题</span>
-            </div>
-          </a>
-          <a class="topic-card" href="#topics" data-news="t4">
-            <div class="cover">
-              <svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice">
-                <rect width="300" height="132" fill="#46586a" />
-                <path d="M0,110 C80,70 160,120 300,70 L300,132 L0,132Z" fill="rgba(255,255,255,.1)" />
-              </svg>
-            </div>
-            <div class="body">
-              <h3 data-en="Open day">校园开放日</h3>
-              <p data-en="Plan a campus visit, tour labs and meet the admissions team.">
-                预约参观、实验室体验与招生咨询日程安排。
-              </p>
-              <span class="go" data-en="Read more">进入专题</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== 科研成果 ===== -->
-    <section class="section research" id="research">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" data-en="Research highlights">科研成果</h2>
-            <div class="section-sub">RESEARCH HIGHLIGHTS</div>
+      <!-- ===== 数据条 ===== -->
+      <section class="stats" id="about">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat">
+              <b data-count="67">67</b>
+              <span data-en="Undergraduate majors">本科专业</span>
+            </div>
+            <div class="stat">
+              <b data-count="13">13</b>
+              <span data-en="Doctoral disciplines">一级学科博士点</span>
+            </div>
+            <div class="stat">
+              <b data-count="9178">9,178</b>
+              <span data-en="Students">在校学生</span>
+            </div>
+            <div class="stat">
+              <b data-count="721">721</b>
+              <span data-en="Faculty members">专任教师</span>
+            </div>
           </div>
-          <button class="more-link" data-list="research" data-en="All projects →">更多成果 →</button>
+          <p class="stats-note" data-en="* Figures describe the fictional UniXNU campus.">
+            * 以上为 UniXNU 虚拟大学的设定数据。
+          </p>
         </div>
-        <div class="research-grid">
-          <article class="res-card" id="materials">
-            <div class="res-icon">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-            </div>
-            <h3 data-en="Selenium-rich materials at UniXNU">新型高效油腻讯富硒材料</h3>
-            <p
-              data-en="The team improved conversion efficiency and completed 1,200 hours of stability testing."
-            >
-              研究团队提升了材料的转换效率，并完成了 1200 小时的连续稳定性测试。
-            </p>
-            <div class="res-meta">
-              <div>
-                <b>26.4%</b>
-                <span data-en="Certified efficiency">认证效率</span>
-              </div>
-              <div>
-                <b>1200h</b>
-                <span data-en="Stability test">稳定性测试</span>
-              </div>
-            </div>
-          </article>
-          <article class="res-card" id="ai">
-            <div class="res-icon">
-              <svg viewBox="0 0 24 24">
-                <rect x="4" y="4" width="16" height="16" rx="2" />
-                <path d="M9 9h6v6H9z" />
-                <path d="M4 10H2M4 14H2M22 10h-2M22 14h-2M10 4V2M14 4V2M10 22v-2M14 22v-2" />
-              </svg>
-            </div>
-            <h3 data-en="SHENG model for edge devices">面向边缘设备的轻量化 SHENG 模型</h3>
-            <p data-en="Compression and distillation reduce energy use while preserving accuracy.">
-              提出一种压缩与蒸馏联合训练方法，在保持精度的同时显著降低端侧推理能耗。
-            </p>
-            <div class="res-meta">
-              <div>
-                <b>78%</b>
-                <span data-en="Size reduction">体积压缩</span>
-              </div>
-              <div>
-                <b>3.2×</b>
-                <span data-en="Speedup">推理提速</span>
-              </div>
-            </div>
-          </article>
-          <article class="res-card" id="water">
-            <div class="res-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 3c4 4 6 7 6 10a6 6 0 1 1-12 0c0-3 2-6 6-10z" /></svg>
-            </div>
-            <h3 data-en="Urban water monitoring">城市水环境智能监测系统</h3>
-            <p
-              data-en="Sensor networks and predictive models identify pollution sources and warn of water quality risks."
-            >
-              融合传感器网络与预测模型，实现对流域水质的实时预警与溯源。
-            </p>
-            <div class="res-meta">
-              <div>
-                <b>42</b>
-                <span data-en="Stations">监测站点</span>
-              </div>
-              <div>
-                <b>96%</b>
-                <span data-en="Alert accuracy">预警准确率</span>
-              </div>
-            </div>
-          </article>
-          <article class="res-card" id="humanities">
-            <div class="res-icon">
-              <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16l4-6 3 3 5-7" /></svg>
-            </div>
-            <h3 data-en="Digitizing historical texts">数字人文与古籍智能整理</h3>
-            <p
-              data-en="Text recognition and knowledge graphs help researchers compare and search historical documents."
-            >
-              构建古籍文本识别与知识图谱平台，辅助研究者进行文献比对与语义检索。
-            </p>
-            <div class="res-meta">
-              <div>
-                <b data-en="180K">18万</b>
-                <span data-en="Pages digitized">页数字化</span>
-              </div>
-              <div>
-                <b>99.1%</b>
-                <span data-en="Accuracy">识别率</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 校园活动 ===== -->
-    <section class="section" id="events">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" data-en="Campus events">校园活动</h2>
-            <div class="section-sub">CAMPUS EVENTS</div>
-          </div>
-          <button class="more-link" data-list="events" data-en="Calendar →">活动日历 →</button>
-        </div>
-        <div class="event-grid">
-          <article class="event-card" tabindex="0" role="button" data-news="e1">
-            <div class="event-date">
-              <b>18</b>
-              <span data-en="Jan">1月</span>
-            </div>
-            <div class="event-info">
-              <h3 data-en="New Year concert">新年交响音乐会</h3>
-              <p data-en="Student ensembles perform symphonic classics and original works.">
-                校艺术团与学生交响乐团联袂演出，曲目涵盖经典与当代作品。
-              </p>
-              <div class="loc" data-en="📍 Auditorium · 7 pm">📍 大学礼堂 · 19:00</div>
-            </div>
-          </article>
-          <article class="event-card" tabindex="0" role="button" data-news="e2">
-            <div class="event-date">
-              <b>22</b>
-              <span data-en="Jan">1月</span>
-            </div>
-            <div class="event-info">
-              <h3 data-en="Winter fieldwork exhibition">寒假社会实践成果展</h3>
-              <p data-en="Students share work on rural development, community service and social research.">
-                展示学生在乡村振兴、社区服务与调研走访中的实践成果。
-              </p>
-              <div class="loc" data-en="📍 Library lobby · All day">📍 图书馆一层展厅 · 全天</div>
-            </div>
-          </article>
-          <article class="event-card" tabindex="0" role="button" data-news="e3">
-            <div class="event-date">
-              <b>08</b>
-              <span data-en="Feb">2月</span>
-            </div>
-            <div class="event-info">
-              <h3 data-en="Online open day">新春校园开放日（线上）</h3>
-              <p data-en="Take a virtual tour of campus and labs and ask admissions staff your questions.">
-                招生老师在线答疑，云游校园与实验室，欢迎考生及家长参与。
-              </p>
-              <div class="loc" data-en="📍 Online · 10 am">📍 线上直播间 · 10:00</div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 数据条 ===== -->
-    <section class="stats" id="about">
-      <div class="container">
-        <div class="stats-grid">
-          <div class="stat">
-            <b data-count="67">0</b>
-            <span data-en="Undergraduate majors">本科专业</span>
-          </div>
-          <div class="stat">
-            <b data-count="13">0</b>
-            <span data-en="Doctoral disciplines">一级学科博士点</span>
-          </div>
-          <div class="stat">
-            <b data-count="9178">0</b>
-            <span data-en="Students">在校学生</span>
-          </div>
-          <div class="stat">
-            <b data-count="721">0</b>
-            <span data-en="Faculty members">专任教师</span>
-          </div>
-        </div>
-        <p class="stats-note" data-en="* Figures describe the fictional UniXNU campus.">
-          * 以上为 UniXNU 虚拟大学的设定数据。
-        </p>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <!-- ===== 页脚 ===== -->
     <footer class="footer" id="footer">
@@ -732,7 +794,9 @@
           <div>
             <div class="footer-brand">
               <img
-                src="assets/images/crest.webp"
+                width="58"
+                height="58"
+                src="assets/images/crest-small.png"
                 alt="UniXNU 大学校徽"
                 data-en-alt="UniXNU university crest"
               />

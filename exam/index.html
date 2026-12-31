@@ -4,8 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#384755" />
+    <meta
+      name="description"
+      content="UniXNU 大学 2027 年本科入学模拟考试。12 道题，120 分钟，支持进度保存、自动评分、逐题解析和纸质试卷下载。"
+    />
     <title>2027 年本科入学模拟考试 · UniXNU 大学</title>
-    <link rel="icon" href="../assets/images/crest.webp" />
+    <link rel="icon" href="../assets/images/crest-small.png" />
     <link rel="stylesheet" href="../assets/css/exam.css" />
   </head>
   <body>
@@ -32,7 +36,7 @@
     <header>
       <div class="wrap row">
         <a class="brand home-link" href="../index.html">
-          <img width="54" height="54" src="../assets/images/crest.webp" alt="校徽" />
+          <img width="54" height="54" src="../assets/images/crest-small.png" alt="校徽" />
           <div>
             UniXNU 大学
             <small>UNIXNU UNIVERSITY</small>
@@ -77,7 +81,16 @@
         </div>
       </div>
     </section>
-    <main class="wrap" id="main"></main>
+    <p id="storageStatus" class="wrap" role="alert" hidden></p>
+    <main class="wrap" id="main">
+      <noscript>
+        在线答题需要 JavaScript。也可以
+        <a href="paper.pdf">下载试卷</a>
+        ，完成后查阅
+        <a href="guide.pdf">评分细则</a>
+        。
+      </noscript>
+    </main>
     <footer>
       © 2027 UniXNU University　
       <span>·</span>
@@ -88,6 +101,7 @@
     <dialog id="modal" aria-labelledby="modalhead"></dialog>
     <div role="status" id="toast"></div>
     <script src="../assets/js/exam-data.js"></script>
+    <script src="../assets/js/exam-score.js"></script>
     <script src="../assets/js/exam.js"></script>
   </body>
 </html>
